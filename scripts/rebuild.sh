@@ -23,12 +23,10 @@ DATE=`date '+%Y-%m-%d-%H-%M-%S-%Z'`
 MAJORVERSION='2'
 VERSION='2.0'
 
-# See https://github.com/dcycle/prepare-docker-buildx, for M1 native images.
-git clone https://github.com/dcycle/prepare-docker-buildx.git
-cd prepare-docker-buildx
-export DOCKER_CLI_EXPERIMENTAL=enabled
-./scripts/run.sh
-cd ..
+# Register QEMU emulators so docker buildx can build multi-architecture
+# images (e.g. arm64 for M1 native images).
+# See https://docs.docker.com/build/building/multi-platform/.
+docker run --privileged --rm tonistiigi/binfmt --install all
 
 docker buildx create --name mybuilder
 docker buildx use mybuilder
