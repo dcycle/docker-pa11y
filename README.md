@@ -73,3 +73,5 @@ Troubleshooting
 -----
 
 If you get "PhantomJS operation canceled" but you can see the website just fine in your browser, you may have an authentication popup which was "remembered" in your browser. Visit the site with a browser you rarely use or another device on which you haven't yet visited the site to see if it requires an htauth username/password, and disable it. See also https://github.com/pa11y/pa11y/pull/310, yet I'm not sure how to do this within the Docker container.
+
+This is a random string to trigger rebuilding: D3719779-9F3C-4850-AE35-FC67E39B4C5B
